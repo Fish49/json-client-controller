@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "json-client-controller",
+	"version": "${version}",
+	"name": "Json Client Controller",
+	"description": "Allows you to control your minecraft client using json commands over a network.",
+	"authors": [
+		"PaiShoFish49"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/json-client-controller/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.paishofish49.jsonclientcontroller.JsonClientController"
+		],
+		"client": [
+			"net.paishofish49.jsonclientcontroller.JsonClientControllerClient"
+		]
+	},
+	"mixins": [
+		"json-client-controller.mixins.json",
+		{
+			"config": "json-client-controller.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.16.14",
+		"minecraft": "~1.21.7",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"carpet": "*"
+	}
+}

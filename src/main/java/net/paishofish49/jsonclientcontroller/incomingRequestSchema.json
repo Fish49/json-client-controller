@@ -1,0 +1,61 @@
+{
+    "$schema": "https://json-schema.org/draft-07/schema",
+    "$id": "https://paishofish49.net/schemas/jsonClientControllerIncomingRequestSchema",
+    "definitions": {
+        "queryCommand": {
+            "enum": [
+                "getAvailableSlots",
+                "getBlockAtPosition",
+                "getChunk",
+                "getEntityByUUID",
+                "getHandItem",
+                "getHunger",
+                "getLoadedEntities",
+                "getLookAngle",
+                "getPlayer",
+                "getPlayers",
+                "getPosition",
+                "getScheduledCommands",
+                "getTargetedBlock",
+                "getTargetedBlockEntity",
+                "getTargetedEntity",
+                "getTime",
+                "getUUID",
+                "getVelocity"
+            ]
+        },
+        "voidCommand": {
+            "enum": [
+                "attack",
+                "chatCommandSend",
+                "chatSend",
+                "clickSlot",
+                "glide",
+                "jump",
+                "lookAt",
+                "pick",
+                "removeCommands",
+                "setHotbarSlot",
+                "setKeys",
+                "setLookAngle",
+                "setPosition",
+                "setVelocity",
+                "use"
+            ]
+        }
+    },
+    "type": "object",
+    "properties": {
+        "command": {
+            "type": "string",
+            "oneOf": [
+                {"$ref": "queryCommand"},
+                {"$ref": "voidCommand"}
+            ]
+        },
+        "syn": {"type":  "integer"}
+    },
+    "required": [
+        "command"
+    ]
+}
