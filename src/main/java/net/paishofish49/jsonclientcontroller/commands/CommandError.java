@@ -33,7 +33,11 @@ public class CommandError extends RuntimeException {
         WRONG_TYPE_FOR_REQUIRED_ARGUMENT("wrong type for required argument"),
         CUSTOM("custom error"),
         NO_HIT_TARGET("no hit target"),
-        NO_PLAYER("no player");
+        NO_PLAYER("no player"),
+        UNSPECIFIED_ENVIRONMENT("unspecified environment"),
+        INVALID_ENVIRONMENT("invalid environment"),
+        COMMAND_NOT_AVAILABLE_IN_ENVIRONMENT("command not available in environment"),
+        INVALID_JSON("invalid json");
 
         private final String message;
         CommandErrorType(String message) {

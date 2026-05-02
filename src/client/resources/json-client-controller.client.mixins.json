@@ -3,7 +3,6 @@
     "package": "net.paishofish49.jsonclientcontroller.mixin.client",
     "compatibilityLevel": "JAVA_21",
     "client": [
-        "CommandScheduleMixin",
         "MinecraftClientAccessorMixin",
         "HungerManagerAccessorMixin"
     ],

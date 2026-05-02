@@ -5,6 +5,6 @@ import net.fabricmc.api.ClientModInitializer;
 public class JsonClientControllerClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		JsonSocketServer.startServer();
+		JsonClientController.registerMinecraftClientPlayerCommandController(new MinecraftClientCommandController());
 	}
 }

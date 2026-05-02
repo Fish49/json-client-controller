@@ -1,0 +1,16 @@
+package net.paishofish49.jsonclientcontroller.commands.voidCommands;
+
+import net.paishofish49.jsonclientcontroller.PlayerCommandInterface;
+import net.paishofish49.jsonclientcontroller.SocketClientConnection;
+import net.paishofish49.jsonclientcontroller.commands.CommandHelpers;
+import net.paishofish49.jsonclientcontroller.dataHelpers.ArgumentElement;
+
+public class Jump extends VoidCommand {
+    public Jump(SocketClientConnection socketClientConnection, PlayerCommandInterface player, ArgumentElement args, int syn) {
+        super(socketClientConnection, player, args, syn);
+    }
+
+    protected void voidExecute () {
+        player.jump();
+    }
+}

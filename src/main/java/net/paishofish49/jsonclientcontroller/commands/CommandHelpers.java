@@ -1,7 +1,6 @@
 package net.paishofish49.jsonclientcontroller.commands;
 
 import com.google.gson.*;
-import net.minecraft.client.MinecraftClient;
 
 import java.util.Arrays;
 import java.util.List;
@@ -10,7 +9,7 @@ import java.util.Objects;
 public class CommandHelpers {
     public static JsonObject getErrorObject(int syn, Exception e) {
         JsonObject ret = new JsonObject();
-        ret.addProperty("status", "error");
+        ret.addProperty("msg", "error");
         ret.addProperty("error", e.getMessage());
         ret.addProperty("syn", syn);
         return ret;
@@ -47,21 +46,5 @@ public class CommandHelpers {
 
     public static JsonObject fromString(String s) throws JsonParseException, JsonSyntaxException, IllegalStateException {
         return JsonParser.parseString(s).getAsJsonObject();
-    }
-
-    public static void assertWorld(MinecraftClient client) throws CommandError {
-        try {
-            Objects.requireNonNull(client.world);
-        } catch (NullPointerException e) {
-            throw CommandError.CommandErrorType.NO_WORLD.create();
-        }
-    }
-
-    public static void assertPlayer(MinecraftClient client) throws CommandError {
-        try {
-            Objects.requireNonNull(client.player);
-        } catch (NullPointerException e) {
-            throw CommandError.CommandErrorType.NO_PLAYER.create();
-        }
     }
 }

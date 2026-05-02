@@ -7,6 +7,8 @@ import org.slf4j.LoggerFactory;
 
 public class JsonClientController implements ModInitializer {
 	public static final String MOD_ID = "json-client-controller";
+	static private MinecraftClientCommandInterface clientCommandControllerInterface;
+	static private boolean hasClient = false;
 
 	// This logger is used to write text to the console and the log file.
 	// It is considered best practice to use your mod id as the logger's name.
@@ -15,9 +17,20 @@ public class JsonClientController implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
-		LOGGER.info("Hello Fabric world!");
+		JsonSocketServer.startServer();
+	}
+
+	public static void registerMinecraftClientPlayerCommandController(MinecraftClientCommandInterface client) {
+		if (!hasClient){
+			clientCommandControllerInterface = client;
+			hasClient = true;
+		}
+	}
+
+	public static MinecraftClientCommandInterface getClientCommandControllerInterface() {
+		if (hasClient){
+			return clientCommandControllerInterface;
+		}
+		return null;
 	}
 }

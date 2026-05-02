@@ -9,12 +9,13 @@ public class JsonSocketServer {
 
     public static void startServer() {
         new Thread(() -> {
+            CommandController commandController = new CommandController();
             try (ServerSocket serverSocket = new ServerSocket(PORT)) {
                 System.out.println("Server started on port " + PORT);
 
                 while (true) {
                     Socket clientSocket = serverSocket.accept();
-                    ClientSocketConnection clientSocketConnection = new ClientSocketConnection(clientSocket);
+                    SocketClientConnection clientSocketConnection = new SocketClientConnection(clientSocket, commandController);
                     new Thread(clientSocketConnection::serve).start();
                 }
             } catch (IOException e) {
